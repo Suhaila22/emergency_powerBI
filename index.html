@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Intelligent Dashboard: Advanced Power BI Analytics for Emergency Services in the Age of Agentic AI</title>
+<style>
+  /* ── Reset ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  /* ── Body ── */
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #f9f8f5;
+    color: #1a1a1a;
+    line-height: 1.85;
+  }
+
+  /* ── Page wrapper ── */
+  .page { max-width: 800px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+  /* ── Top bar ── */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd9d0;
+    padding: 1.2rem 0;
+    margin-bottom: 2.5rem;
+  }
+  .top-bar-brand { font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #777; }
+  .top-bar-meta { font-family: Arial, sans-serif; font-size: 11px; color: #aaa; }
+
+  /* ── Hero ── */
+  .hero { padding: 2rem 0 2.5rem; border-bottom: 1px solid #ddd9d0; margin-bottom: 2.5rem; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.4rem; }
+  .tag {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+  }
+  .tag-blue  { background: #1a5fa8; color: #fff; }
+  .tag-teal  { background: #0d7d6b; color: #fff; }
+  .tag-amber { background: #b87800; color: #fff; }
+
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.16;
+    color: #0d0d0d;
+    margin-bottom: 1.1rem;
+  }
+  .hero-deck {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+  }
+  .byline { font-family: Arial, sans-serif; font-size: 12px; color: #999; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .sep { color: #ccc; }
+
+  /* ── Reading progress bar ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: #1a5fa8;
+    width: 0%;
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: #fff;
+    border: 1px solid #e0dbd0;
+    border-left: 4px solid #1a5fa8;
+    padding: 1.4rem 1.6rem;
+    margin: 0 0 2.5rem;
+  }
+  .toc-title { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 10px; }
+  .toc ol { padding-left: 1.2rem; }
+  .toc li { font-family: Arial, sans-serif; font-size: 13px; margin-bottom: 4px; }
+  .toc a { color: #1a5fa8; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ── Stat strip ── */
+  .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 2.5rem; }
+  .stat-card { background: #fff; border: 1px solid #e5e0d5; border-top: 3px solid #1a5fa8; padding: 16px 14px; }
+  .stat-num { font-family: Georgia, serif; font-size: 30px; font-weight: 700; color: #1a5fa8; line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-family: Arial, sans-serif; font-size: 11px; color: #777; line-height: 1.5; }
+
+  /* ── Body text ── */
+  .body-text { font-size: 17px; color: #1a1a1a; margin-bottom: 1.5rem; font-weight: 400; }
+  em { font-style: italic; }
+  strong { font-weight: 700; }
+
+  /* ── Section heads ── */
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #0d0d0d;
+    margin: 3.2rem 0 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid #1a5fa8;
+    display: inline-block;
+  }
+  h3 {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+    margin: 1.8rem 0 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── Callout / pullquote ── */
+  .callout { border-left: 4px solid #1a5fa8; background: #eef4fc; padding: 1.1rem 1.4rem; margin: 2rem 0; }
+  .callout p { font-family: Georgia, serif; font-size: 17.5px; font-style: italic; color: #1a3a6b; line-height: 1.65; margin: 0; }
+
+  .warning { border-left: 4px solid #c87400; background: #fdf5e6; padding: 1rem 1.4rem; margin: 1.5rem 0; }
+  .warning p { font-family: Arial, sans-serif; font-size: 13.5px; color: #5a3900; line-height: 1.6; margin: 0; }
+  .warning strong { color: #8a5000; }
+
+  /* ── Pipeline ── */
+  .pipeline { display: flex; margin: 1.5rem 0 2rem; flex-wrap: wrap; }
+  .pipe-step { flex: 1; min-width: 100px; text-align: center; padding: 14px 6px; position: relative; background: #fff; border: 1px solid #e0dbd0; }
+  .pipe-step:not(:last-child) { border-right: none; }
+  .pipe-step::after { content: '\25B6'; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); color: #1a5fa8; font-size: 11px; z-index: 1; }
+  .pipe-step:last-child::after { display: none; }
+  .pipe-num { width: 28px; height: 28px; border-radius: 50%; background: #1a5fa8; color: #fff; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 7px; }
+  .pipe-label { font-family: Arial, sans-serif; font-size: 10px; color: #555; line-height: 1.4; }
+
+  /* ── Code box ── */
+  .code-box { background: #1b2738; color: #c8d8ef; border-radius: 4px; padding: 18px 20px; margin: 1.5rem 0; font-family: 'Courier New', Courier, monospace; font-size: 13px; line-height: 1.75; white-space: pre-wrap; overflow-x: auto; }
+  .code-comment { color: #637b96; font-style: italic; }
+  .code-fn { color: #79c0ff; }
+  .code-kw { color: #ffb657; }
+  .code-str { color: #7ec89e; }
+
+  /* ── Feature grid ── */
+  .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 1.5rem 0 2rem; }
+  .feature-card { background: #fff; border: 1px solid #e0dbd0; padding: 18px; }
+  .feature-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+  .feature-card h3 { font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; color: #111; margin: 0 0 6px; text-transform: none; letter-spacing: 0; }
+  .feature-card p { font-family: Arial, sans-serif; font-size: 12.5px; color: #666; line-height: 1.6; margin: 0; }
+
+  /* ── Trend items ── */
+  .trend-item { display: flex; gap: 16px; align-items: flex-start; margin: 1rem 0; padding: 16px 18px; background: #fff; border: 1px solid #e0dbd0; border-left: 4px solid #1a5fa8; }
+  .trend-icon { flex-shrink: 0; font-size: 28px; line-height: 1; margin-top: 1px; }
+  .trend-body h3 { font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; color: #111; margin: 0 0 5px; text-transform: none; letter-spacing: 0; }
+  .trend-body p { font-family: Arial, sans-serif; font-size: 13px; color: #555; line-height: 1.65; margin: 0; }
+
+  /* ── Comparison table ── */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 2rem; font-family: Arial, sans-serif; font-size: 13px; }
+  .comp-table thead tr { background: #1a5fa8; color: #fff; }
+  .comp-table th { padding: 10px 14px; text-align: left; font-weight: 700; }
+  .comp-table td { padding: 9px 14px; border-bottom: 1px solid #e8e3d8; vertical-align: top; line-height: 1.5; }
+  .comp-table tr:nth-child(even) td { background: #fafaf7; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 2px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .badge-high { background: #fde8e8; color: #9a1f1f; }
+  .badge-med  { background: #fff4db; color: #7a4800; }
+  .badge-low  { background: #e6f4e6; color: #1a6a1a; }
+
+  /* ── Maturity grid ── */
+  .maturity-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 1.5rem 0 2rem; }
+  .maturity-card { background: #fff; border: 1px solid #e0dbd0; padding: 18px; position: relative; overflow: hidden; }
+  .maturity-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .mat-1::before { background: #a0b8d0; }
+  .mat-2::before { background: #4a90c4; }
+  .mat-3::before { background: #1a5fa8; }
+  .mat-4::before { background: #0d3b6e; }
+  .maturity-level { font-family: Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; padding: 3px 10px; display: inline-block; margin-bottom: 10px; border-radius: 2px; }
+  .mat-1 .maturity-level { background: #a0b8d0; }
+  .mat-2 .maturity-level { background: #4a90c4; }
+  .mat-3 .maturity-level { background: #1a5fa8; }
+  .mat-4 .maturity-level { background: #0d3b6e; }
+  .maturity-card h3 { font-family: Georgia, serif; font-size: 15px; font-weight: 700; color: #111; margin-bottom: 6px; }
+  .maturity-card p { font-family: Arial, sans-serif; font-size: 12.5px; color: #666; line-height: 1.55; margin: 0; }
+
+  /* ── Checklist ── */
+  .checklist { list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+  .checklist li { font-family: Arial, sans-serif; font-size: 13.5px; color: #333; padding: 6px 0 6px 28px; position: relative; border-bottom: 1px solid #f0ede6; line-height: 1.5; }
+  .checklist li::before { content: '✓'; position: absolute; left: 0; color: #1a5fa8; font-weight: 700; }
+
+  /* ── Agentic workflow diagram ── */
+  .agentic-flow { display: flex; flex-direction: column; gap: 0; margin: 1.5rem 0 2rem; }
+  .af-row { display: flex; align-items: stretch; gap: 0; }
+  .af-box {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e0dbd0;
+    padding: 14px 16px;
+    font-family: Arial, sans-serif;
+  }
+  .af-box h4 { font-size: 12px; font-weight: 700; color: #1a5fa8; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .af-box p { font-size: 11.5px; color: #666; line-height: 1.5; margin: 0; }
+  .af-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    color: #1a5fa8;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .af-highlight { border-left: 4px solid #1a5fa8; background: #f0f5fc; }
+
+  /* ── Conclusion & footer ── */
+  .conclusion { margin-top: 3.5rem; padding-top: 2rem; border-top: 2px solid #ddd9d0; }
+  .conclusion p { font-family: Georgia, serif; font-size: 17px; color: #333; font-style: italic; line-height: 1.8; margin-bottom: 1.1rem; }
+
+  .footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid #ddd9d0; font-family: Arial, sans-serif; font-size: 11px; color: #bbb; text-align: center; }
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 1px solid #e0dbd0; margin: 2.5rem 0; }
+
+  @media (max-width: 620px) {
+    h1 { font-size: 28px; }
+    .stat-strip { grid-template-columns: repeat(2, 1fr); }
+    .feature-grid, .maturity-grid { grid-template-columns: 1fr; }
+    .pipeline { flex-direction: column; }
+    .pipe-step { border-right: 1px solid #e0dbd0 !important; border-bottom: none; }
+    .pipe-step::after { content: '\25BC'; top: auto; right: 50%; bottom: -12px; transform: translateX(50%); }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .progress-bar { display: none; }
+    .page { padding: 0 0.5rem 2rem; }
+    .trend-item, .feature-card, .maturity-card, .stat-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="pbar"></div>
+
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <span class="top-bar-brand">Data Intelligence Review</span>
+    <span class="top-bar-meta">May 2026 &nbsp;&middot;&nbsp; Advanced BI &amp; Agentic Analytics</span>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="tag-row">
+      <span class="tag tag-blue">Advanced Analytics</span>
+      <span class="tag tag-teal">Agentic AI</span>
+      <span class="tag tag-amber">Emergency Services BI</span>
+    </div>
+
+    <h1>The Intelligent Dashboard: Mastering Advanced BI Analytics for Emergency Services in the Age of Agentic AI</h1>
+
+    <p class="hero-deck">How senior analysts are moving beyond reactive dashboards to build proactive, AI-augmented intelligence systems that reduce ambulance response times, predict demand, and embed decisions directly into operations &mdash; and the advanced technical disciplines required to get there.</p>
+
+    <div class="byline">
+      <span>Senior BI Strategist &amp; Emergency Analytics Expert</span>
+      <span class="sep">&middot;</span>
+      <span>Power BI, Tableau &amp; AI-Powered Intelligence</span>
+      <span class="sep">&middot;</span>
+      <span>18 min read</span>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <div class="toc-title">In this article</div>
+    <ol>
+      <li><a href="#architecture">The five-layer analytics architecture</a></li>
+      <li><a href="#semantic">The semantic layer: your single source of truth</a></li>
+      <li><a href="#dax">Advanced DAX: beyond KPIs to analytical systems</a></li>
+      <li><a href="#lod">Level of Detail thinking in emergency analytics</a></li>
+      <li><a href="#geo">Geospatial intelligence: isochrones, clustering, and coverage</a></li>
+      <li><a href="#external">External data integration: the context layer</a></li>
+      <li><a href="#performance">Performance architecture: the oft-ignored discipline</a></li>
+      <li><a href="#ai">AI-native capabilities: the 2025&ndash;26 transformation</a></li>
+      <li><a href="#agentic">Agentic analytics: when the system acts, not just reports</a></li>
+      <li><a href="#governance">Data governance: the foundation AI demands</a></li>
+      <li><a href="#maturity">The operational maturity framework</a></li>
+    </ol>
+  </div>
+
+   <!-- Intro -->
+  <p class="body-text">Let us be direct: most BI implementations in emergency services are glorified Excel replacements with better colours. An analyst connects to a CAD export, drags response-time averages into a bar chart, and publishes it to a SharePoint page that nobody reads after the first week. Leadership calls it a &ldquo;data-driven culture.&rdquo; Nothing changes operationally. The ambulance still takes too long to arrive.</p>
+
+  <p class="body-text">The analysts who are actually shifting outcomes &mdash; reducing 90th-percentile response times, predicting demand spikes before they materialise, catching the zone that is quietly degrading &mdash; are working at an entirely different level. They have built <em>analytical systems</em>, not reports. They think in layers: semantic, calculation, visualisation, prediction, and action. And in 2026, with AI-native capabilities now embedded in the core BI stack, the distance between that first group and the second is accelerating.</p>
+
+  <p class="body-text">This article is written for senior analysts who want to close that gap. It covers the technical architecture, the calculation disciplines, the AI tools, and the governance foundations that together produce BI that actually changes how an emergency service operates.</p>
+
+  <!-- Section 1 -->
+  <h2 id="architecture">1. The five-layer analytics architecture</h2>
+
+  <p class="body-text">The most consequential decision in any BI programme is made before a single chart is drawn: whether to treat the work as a visualisation exercise or as a system design exercise. Only the second approach produces durable, scalable intelligence.</p>
+
+  <p class="body-text">For emergency services data, a properly designed system has five layers, each with its own distinct discipline:</p>
+
+  <div class="pipeline">
+    <div class="pipe-step"><div class="pipe-num">1</div><div class="pipe-label">Source ingestion &amp; Power Query / Prep cleansing</div></div>
+    <div class="pipe-step"><div class="pipe-num">2</div><div class="pipe-label">Star-schema data model with governed date tables</div></div>
+    <div class="pipe-step"><div class="pipe-num">3</div><div class="pipe-label">DAX / LOD calculation layer &mdash; KPIs, ratios, forecasts</div></div>
+    <div class="pipe-step"><div class="pipe-num">4</div><div class="pipe-label">Semantic / metrics layer &mdash; governed, reusable definitions</div></div>
+    <div class="pipe-step"><div class="pipe-num">5</div><div class="pipe-label">AI-augmented delivery &mdash; proactive, agentic, embedded</div></div>
+  </div>
+
+  <p class="body-text">Skipping to Layer 3 or 4 &mdash; which is how most BI projects begin &mdash; means the calculation layer has no trustworthy foundation, and the insight layer has nothing reliable to work with. Every advanced technique in this article assumes you have made the investment in Layers 1 and 2 first.</p>
+
+  <div class="warning">
+    <p><strong>The most expensive mistake in emergency services BI</strong> is building predictive models on top of dirty data. Incident timestamps with timezone mismatches, unit identifiers that changed between CAD system upgrades, response time fields that include door-to-scene rather than dispatch-to-scene &mdash; these corrupt every KPI downstream. The data preparation layer is not a preliminary step. It is the foundation on which every AI-powered capability depends.</p>
+  </div>
+
+  <!-- Section 2 -->
+  <h2 id="semantic">2. The semantic layer: your single source of truth</h2>
+
+  <p class="body-text">Before any AI feature can generate trustworthy insights, it needs a trusted, governed understanding of what your data actually means. In the modern BI stack, this is the semantic layer &mdash; and it is the single most important architectural investment you can make in 2026.</p>
+
+  <p class="body-text">A semantic layer is more than a data dictionary. It encodes business logic: what &ldquo;Response Time&rdquo; means precisely (dispatch timestamp to scene arrival, inclusive of only Priority 1 and Priority 2 calls, excluding cancellations), how it relates to dimensions like Zone, Shift, and Unit Type, and what the regulatory benchmark against which it should be measured is. Without this encoded context, AI features &mdash; whether Power BI Copilot or a large language model query interface &mdash; generate plausible-sounding but analytically incorrect answers.</p>
+
+  <div class="callout">
+    <p>&ldquo;The most sophisticated AI models are useless without reliable data. The semantic layer is where reliability is encoded &mdash; not just for human analysts, but as the foundation that autonomous agents require to reason correctly about your business.&rdquo;</p>
+  </div>
+
+  <p class="body-text">Practically, building the semantic layer means:</p>
+  <ul class="checklist">
+    <li>Defining every KPI with a precise, unambiguous business definition and documenting it in the model</li>
+    <li>Establishing certified dimension members (official zone names, unit categories, call type classifications) so all reports slice on consistent values</li>
+    <li>Implementing row-level security that reflects operational authority &mdash; a zone commander sees their zone; the service director sees all</li>
+    <li>Tagging data quality warnings on fields with known issues so downstream consumers &mdash; human and AI &mdash; are appropriately cautious</li>
+    <li>Publishing the semantic model to a governed service layer so multiple reports consume identical logic rather than each author reimplementing it differently</li>
+  </ul>
+
+  <!-- Section 3 -->
+  <h2 id="dax">3. Advanced DAX: beyond KPIs to analytical systems</h2>
+
+  <p class="body-text">The calculation layer is where analytical thinking is expressed. In Power BI, this means DAX. Most analysts stop at SUM, AVERAGE, and CALCULATE. The analysts building genuinely capable systems think in filter context, evaluation order, and cross-filter propagation &mdash; and they design their measure libraries with the same care a software engineer brings to a codebase.</p>
+
+  <h3>The measures that matter in emergency services</h3>
+
+  <p class="body-text">The following KPIs are foundational for ambulance analytics. Each encodes a specific operational question:</p>
+
+  <div class="code-box"><span class="code-comment">-- ── CORE RESPONSE KPIs ──────────────────────────────────────────
+
+-- 1. Response Efficiency Index
+-- Compares actual response time to a dynamic benchmark by zone & shift.
+-- Requires an active USERELATIONSHIP to the DimShift table.</span>
+<span class="code-kw">Response Efficiency Index</span> =
+  <span class="code-fn">DIVIDE</span>(
+    [Avg Response Time Minutes],
+    <span class="code-fn">CALCULATE</span>(
+      [Benchmark Response Time],
+      <span class="code-fn">USERELATIONSHIP</span>(FactIncidents[ShiftKey], DimShift[ShiftKey])
+    ),
+    <span class="code-fn">BLANK</span>()
+  )
+
+<span class="code-comment">-- 2. P90 Response Time (90th percentile)
+-- Regulatory threshold measure; more meaningful than average alone.</span>
+<span class="code-kw">P90 Response Time</span> =
+  <span class="code-fn">PERCENTILEX.INC</span>(
+    <span class="code-fn">FILTER</span>(FactIncidents, FactIncidents[Priority] = <span class="code-str">"P1"</span>),
+    FactIncidents[ResponseTimeMinutes],
+    0.9
+  )
+
+<span class="code-comment">-- 3. Call-to-Treatment Ratio
+-- % of received calls resulting in on-scene treatment (not just transport).</span>
+<span class="code-kw">Call to Treatment Ratio</span> =
+  <span class="code-fn">DIVIDE</span>(
+    <span class="code-fn">CALCULATE</span>(<span class="code-fn">COUNTROWS</span>(FactIncidents),
+               FactIncidents[Outcome] = <span class="code-str">"Treated"</span>),
+    <span class="code-fn">COUNTROWS</span>(FactIncidents),
+    <span class="code-fn">BLANK</span>()
+  )
+
+<span class="code-comment">-- 4. Zone Demand Deviation
+-- How much does actual demand deviate from the rolling 4-week average?
+-- Uses time intelligence; requires a proper date table.</span>
+<span class="code-kw">Zone Demand Deviation %</span> =
+  <span class="code-fn">VAR</span> CurrentCalls = [Total Calls]
+  <span class="code-fn">VAR</span> RollingAvg = <span class="code-fn">CALCULATE</span>(
+    <span class="code-fn">AVERAGEX</span>(<span class="code-fn">DATESINPERIOD</span>(DimDate[Date], <span class="code-fn">LASTDATE</span>(DimDate[Date]), -28, DAY),
+              [Total Calls]),
+    <span class="code-fn">ALLSELECTED</span>(DimDate)
+  )
+  <span class="code-fn">RETURN</span> <span class="code-fn">DIVIDE</span>(CurrentCalls - RollingAvg, RollingAvg, <span class="code-fn">BLANK</span>())</div>
+
+  <p class="body-text">The sophistication is not in the syntax &mdash; it is in the model design that makes these measures possible. USERELATIONSHIP only works if the inactive relationship exists and was modelled deliberately. PERCENTILEX.INC requires the row-level data to remain unaggregated in the model. Time intelligence requires a continuous date table with no gaps, marked explicitly in the model. These design choices precede the calculation and cannot be retrofitted.</p>
+
+  <div class="callout">
+    <p>&ldquo;Every measure should encode a question, not just a calculation. Before writing a single DAX expression, articulate the operational decision it informs. If you cannot state the decision clearly, the measure does not belong in production.&rdquo;</p>
+  </div>
+
+  <!-- Section 4 -->
+  <h2 id="lod">4. Level-of-Detail thinking in emergency analytics</h2>
+
+  <p class="body-text">One of the most powerful and most misunderstood analytical patterns in BI is the ability to calculate at a different granularity than what the view displays. In Power BI DAX, this is achieved through CALCULATE with REMOVEFILTERS or ALL; in Tableau, through FIXED, INCLUDE, and EXCLUDE LOD expressions. The underlying concept is identical: the view shows one level of detail, but the calculation targets a different one.</p>
+
+  <p class="body-text">For emergency services, the canonical use case is performance benchmarking. The view displays response times at the Zone/Shift intersection. But the benchmark must be calculated at the Zone level only &mdash; removing the Shift dimension so that per-shift performance can be compared against the zone average rather than against itself:</p>
+
+  <div class="code-box"><span class="code-comment">-- DAX equivalent of a FIXED LOD: benchmark ignores shift dimension
+-- so each shift is compared to the zone-level average, not its own period</span>
+<span class="code-kw">Zone Benchmark Response Time</span> =
+  <span class="code-fn">CALCULATE</span>(
+    <span class="code-fn">AVERAGEX</span>(FactIncidents, FactIncidents[ResponseTimeMinutes]),
+    <span class="code-fn">REMOVEFILTERS</span>(DimShift)   <span class="code-comment">-- ignore shift context, keep zone context</span>
+  )
+
+<span class="code-comment">-- Difference vs. zone benchmark, now meaningful for each shift row</span>
+<span class="code-kw">Shift vs Zone Benchmark</span> =
+  [Avg Response Time Minutes] - [Zone Benchmark Response Time]</div>
+
+  <p class="body-text">A more advanced application is cohort analysis: identifying patients or incidents that share a characteristic at a higher grain (e.g., first cardiac arrest call of the month) and then tracking what happens to that cohort at a lower grain (individual call resolution). This pattern, trivial to express conceptually, requires careful filter context manipulation in DAX and is the basis of many high-value operational analyses.</p>
+
+  <!-- Section 5 -->
+  <h2 id="geo">5. Geospatial intelligence: isochrones, clustering, and coverage</h2>
+
+  <p class="body-text">Every Power BI course teaches choropleth maps. Almost none teach what comes next: spatial analytics that informs deployment decisions rather than merely describing them.</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="feature-icon">&#128205;</span>
+      <h3>Demand hotspot clustering</h3>
+      <p>Kernel density estimation applied to incident coordinates reveals persistent high-demand zones that do not respect administrative boundaries. These are the zones that should drive deployment planning, not district maps drawn for governance purposes.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#9201;</span>
+      <h3>Temporal-spatial cross-filtering</h3>
+      <p>Linking a geographic layer to a shift-based time slicer allows commanders to observe exactly where demand concentrates at any hour of the day. The pattern for a Friday at 02:00 is categorically different from a Monday at 08:00, and deployment should reflect this.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#127758;</span>
+      <h3>Isochrone coverage modelling</h3>
+      <p>Drive-time isochrones from each deployment point, generated via Azure Maps or a routing API and imported as spatial files, reveal the actual coverage area of each station under typical traffic conditions. Radius circles are analytically useless for this purpose.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#8644;</span>
+      <h3>Origin-destination flow analysis</h3>
+      <p>Mapping patient transport flows from incident scene to receiving hospital, weighted by severity and volume, exposes care pathway bottlenecks that are invisible in response time metrics alone. A hospital that frequently receives low-priority patients may be diverting resources from high-acuity zones.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#127968;</span>
+      <h3>Dynamic pre-positioning optimisation</h3>
+      <p>Using demand forecasts as inputs to a What-If parameter model, planners can simulate the P90 response time impact of repositioning vehicles from one zone to another &mdash; without running a separate operations research model outside of the BI tool.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#128247;</span>
+      <h3>Scene-level spatial joins</h3>
+      <p>Joining incident coordinates to environmental layers &mdash; construction zones, event venues, road closures &mdash; allows analysts to explain response time outliers spatially and build contextual features for predictive models.</p>
+    </div>
+  </div>
+
+  <p class="body-text">The common technical enabler for advanced geospatial work is the spatial join. Incident point coordinates are joined against polygon layers (zones, coverage areas, land use classifications) using spatial predicates. In Power BI, this is best handled in Power Query using the geometry functions in the M language or pre-processed in a spatial data engine before import. The result is a fact table enriched with spatial attributes that then participates normally in the relational model.</p>
+
+  <!-- Section 6 -->
+  <h2 id="external">6. External data integration: encoding operational context</h2>
+
+  <p class="body-text">Ambulance demand is not generated by the service &mdash; it is generated by the environment the service operates in. Raw operational data, analysed in isolation, answers <em>what happened</em> but never <em>why</em> or <em>what will happen</em>. Encoding context means bringing the external world into the model.</p>
+
+  <p class="body-text">For a Gulf-region service, the highest-value external data sources are:</p>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Data Source</th>
+        <th>Operational Relevance</th>
+        <th>Integration Method</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Weather API (temperature, humidity, wind)</td>
+        <td>Heat-related illness; road conditions; cardiac event correlation</td>
+        <td>Power Query web connector; daily refresh</td>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <td>Traffic density feed</td>
+        <td>Response time prediction; route optimisation window</td>
+        <td>Azure Maps + custom connector</td>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <td>Public events calendar</td>
+        <td>Surge prediction for concerts, sports, national holidays</td>
+        <td>SharePoint list or API; manual for irregular events</td>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <td>Hospital capacity (diversion status)</td>
+        <td>Transport destination selection; load balancing</td>
+        <td>Real-time feed from hospital system</td>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <td>Health surveillance (influenza, heatwave alerts)</td>
+        <td>Medium-range demand surge anticipation</td>
+        <td>Ministry of Health API or file drop</td>
+        <td><span class="badge badge-med">Medium</span></td>
+      </tr>
+      <tr>
+        <td>Construction &amp; road closure data</td>
+        <td>Isochrone recalculation; route correction</td>
+        <td>Municipality open data portal</td>
+        <td><span class="badge badge-med">Medium</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="body-text">The analytical value is not in importing these datasets; it is in the correlation and lag analysis built on top of them. If maximum daily temperature exceeds 42&deg;C, what does cardiac event volume look like in the subsequent 6-hour window, controlling for day of week? Building this as a parameterised, auto-refreshing model &mdash; not a one-time analysis &mdash; is the discipline that separates advanced practice from occasional cleverness.</p>
+
+  <!-- Section 7 -->
+  <h2 id="performance">7. Performance architecture: the discipline nobody talks about</h2>
+
+  <p class="body-text">Dashboard performance is treated as an afterthought in most BI programmes. In operational emergency services contexts, where a shift commander is reviewing the morning briefing under time pressure, slow is broken. A 15-second load time is a 15-second gap in situational awareness.</p>
+
+  <p class="body-text">Performance problems have four distinct origins, each requiring a different intervention:</p>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Performance Event</th>
+        <th>Root Cause</th>
+        <th>Intervention</th>
+        <th>Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Slow data source connection</td>
+        <td>Network latency; unoptimised live query</td>
+        <td>Use import mode or scheduled extract; add database indexes</td>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <td>Slow query execution</td>
+        <td>Unfiltered data; missing relationships; complex joins</td>
+        <td>Pre-aggregate in Power Query or Prep; filter at source; simplify joins</td>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <td>Slow table calculation / DAX</td>
+        <td>Nested iterators; unnecessary CALCULATE contexts; row-context iteration over large tables</td>
+        <td>Rewrite using LOD-equivalent patterns; measure pre-computation; variable caching with VAR</td>
+        <td><span class="badge badge-high">High</span></td>
+      </tr>
+      <tr>
+        <td>Slow rendering</td>
+        <td>Too many marks; GPU-intensive map layers; excessive visual elements</td>
+        <td>Reduce mark count; aggregate spatial data; limit map layers; remove decorative elements</td>
+        <td><span class="badge badge-med">Medium</span></td>
+      </tr>
+      <tr>
+        <td>Slow layout computation</td>
+        <td>Too many worksheets on a single dashboard canvas</td>
+        <td>Apply Hot-Warm-Cold pattern (below); use actions to show detail on demand</td>
+        <td><span class="badge badge-med">Medium</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>The Hot-Warm-Cold dashboard pattern</h3>
+
+  <p class="body-text">The single most effective performance optimisation for complex dashboards is reducing what is visible on initial load. Research and practitioner experience both support a tiered visibility model:</p>
+
+  <div class="agentic-flow">
+    <div class="af-row">
+      <div class="af-box af-highlight">
+        <h4>&#128308; Hot (always visible)</h4>
+        <p>1&ndash;3 summary KPI sheets. P90 response time, current unit availability, active incidents by zone. Load time under 2 seconds. Always present.</p>
+      </div>
+      <div class="af-arrow">&#8594;</div>
+      <div class="af-box">
+        <h4>&#128992; Warm (on-demand)</h4>
+        <p>Trend charts, zone breakdowns, shift comparisons. Appear via dashboard action when a user clicks into a KPI. Load time 2&ndash;5 seconds; acceptable because the user triggered it.</p>
+      </div>
+      <div class="af-arrow">&#8594;</div>
+      <div class="af-box">
+        <h4>&#128994; Cold (drill-through)</h4>
+        <p>Individual incident detail, demographic breakdown, raw call log. Accessed via drill-through from the warm layer. Full data load; time is expected and acceptable at this level of detail.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="body-text">A dashboard with 20 worksheets visible simultaneously will always be slower than one that renders 3 worksheets and loads the rest on demand. The analytical depth is identical; the perceived performance is vastly different. Use performance recording (Power BI Performance Analyser or Tableau&rsquo;s built-in recording dashboard) to measure exactly where time is spent before optimising.</p>
+
+  <!-- Section 8 -->
+  <h2 id="ai">8. AI-native capabilities: the 2025&ndash;26 transformation</h2>
+
+  <p class="body-text">The most significant shift in the BI stack over the past 18 months is not a new visual type or a calculation function. It is the embedding of AI capabilities directly into the analytical workflow. For emergency services analysts, the relevant developments fall into five categories:</p>
+
+  <div class="trend-item">
+    <div class="trend-icon">&#129302;</div>
+    <div class="trend-body">
+      <h3>Copilot and generative AI authoring assistance</h3>
+      <p>Power BI Copilot and equivalent LLM-backed authoring tools accelerate measure drafting, documentation, and narrative generation. The current generation is most valuable for producing first-draft DAX from a natural language specification (&ldquo;calculate the rolling 28-day average of P1 response time by zone, excluding cancelled calls&rdquo;) and for generating executive summaries from structured KPI outputs. The analyst must still validate and refine the output &mdash; but the time-to-first-draft drops from hours to minutes.</p>
+    </div>
+  </div>
+
+  <div class="trend-item">
+    <div class="trend-icon">&#128172;</div>
+    <div class="trend-body">
+      <h3>Natural language Q&amp;A with semantic understanding</h3>
+      <p>LLM-backed natural language query interfaces, properly configured with synonym maps and linguistic schemas, allow operational users who are not analysts to query governed data directly. A shift commander can ask &ldquo;how many P1 calls came from Industrial Zone 4 between 20:00 and 04:00 last week compared to the previous four weeks?&rdquo; and receive a correctly-constructed visualisation without analyst involvement. The &ldquo;properly configured&rdquo; qualifier matters enormously: the semantic layer (Section 2) is what makes NL query answers trustworthy rather than plausible-sounding but wrong.</p>
+    </div>
+  </div>
+
+  <div class="trend-item">
+    <div class="trend-icon">&#128269;</div>
+    <div class="trend-body">
+      <h3>Anomaly detection and automated insight generation</h3>
+      <p>Statistical anomaly detection on time series &mdash; built into Power BI and now backed by Azure Cognitive Services &mdash; flags deviations from expected patterns automatically. When combined with AI-generated narrative (Smart Narratives in Power BI; Pulse insight summaries in Tableau), the shift commander reviewing the morning briefing receives a plain-English statement: &ldquo;Response times in Zone 7 were 23% above the 4-week average on Thursday evening, driven primarily by the 19:00&ndash;21:00 period. The primary contributing factor appears to be unit unavailability (3 of 4 zone units on simultaneous calls).&rdquo; This is qualitatively different from a chart with a spike that the user must interpret manually.</p>
+    </div>
+  </div>
+
+  <div class="trend-item">
+    <div class="trend-icon">&#128200;</div>
+    <div class="trend-body">
+      <h3>AutoML and embedded predictive models</h3>
+      <p>The direct pipeline from Power BI Dataflows or Tableau Prep into Azure Machine Learning (or Python via TabPy/SCRIPT_REAL) enables analysts to bring trained demand-forecasting models back into the reporting layer as scored columns. A model trained on 24 months of incident data, temperature, traffic, and event calendar features can produce a 6-hour-ahead demand forecast by zone &mdash; surfaced as a standard measure in the operational dashboard. When actual demand deviates from the forecast, anomaly detection fires automatically.</p>
+    </div>
+  </div>
+
+  <div class="trend-item">
+    <div class="trend-icon">&#9889;</div>
+    <div class="trend-body">
+      <h3>Real-time analytics via Microsoft Fabric and Tableau Next</h3>
+      <p>Microsoft Fabric&rsquo;s KQL-based Real-Time Analytics workload and the equivalent architecture in Tableau Next enable sub-second latency dashboards fed from live CAD systems. This moves BI from a retrospective reporting tool into a live operational intelligence layer &mdash; the same data surface that previously took minutes to refresh now reflects the current state of the service within seconds. For shift commanders making active deployment decisions, the latency difference is not a technical nicety; it is operationally significant.</p>
+    </div>
+  </div>
+
+  <!-- Section 9 -->
+  <h2 id="agentic">9. Agentic analytics: when the system acts, not just reports</h2>
+
+  <p class="body-text">The most important conceptual shift in analytics in 2026 is the move from reactive to agentic intelligence. Traditional BI &mdash; even with beautiful, well-designed dashboards &mdash; is fundamentally passive. A user must log in, navigate, apply filters, and visually search for what matters. The burden of attention falls entirely on the human.</p>
+
+  <p class="body-text">Agentic analytics inverts this model. The system continuously monitors, detects significant shifts, investigates root causes autonomously, and delivers plain-language findings to the right person through the channel they use (email, Slack, mobile, embedded in a workflow tool) &mdash; without a human having to go looking.</p>
+
+  <p class="body-text">In practical terms for an emergency service, an agentic analytics layer looks like this:</p>
+
+  <div class="agentic-flow">
+    <div class="af-row">
+      <div class="af-box af-highlight">
+        <h4>1. Continuous monitoring</h4>
+        <p>Pulse / AI-backed monitoring watches P90 response time, unit availability, call volume, and demand-to-forecast deviation across all zones, 24/7. No human intervention required.</p>
+      </div>
+      <div class="af-arrow">&#8595;</div>
+    </div>
+    <div class="af-row">
+      <div class="af-box">
+        <h4>2. Anomaly detection &amp; root cause</h4>
+        <p>When a metric deviates significantly, the agent automatically segments the data to identify the driver &mdash; which zone, which unit type, which hour, which call category &mdash; and quantifies the deviation.</p>
+      </div>
+      <div class="af-arrow">&#8595;</div>
+    </div>
+    <div class="af-row">
+      <div class="af-box">
+        <h4>3. Insight delivery</h4>
+        <p>A plain-language summary is delivered proactively to the relevant commander or analyst &mdash; via email digest, Slack message, or embedded alert in the operational dashboard &mdash; with a link to the supporting visualisation.</p>
+      </div>
+      <div class="af-arrow">&#8595;</div>
+    </div>
+    <div class="af-row">
+      <div class="af-box af-highlight">
+        <h4>4. Conversational investigation</h4>
+        <p>The recipient can ask follow-up questions in natural language &mdash; &ldquo;Show me the same pattern for Zone 3&rdquo; or &ldquo;What was the unit availability in this zone last Tuesday?&rdquo; &mdash; without leaving the delivery channel.</p>
+      </div>
+      <div class="af-arrow">&#8595;</div>
+    </div>
+    <div class="af-row">
+      <div class="af-box">
+        <h4>5. Embedded action</h4>
+        <p>Where the finding warrants an operational response, the system can surface a recommended action with a single click to trigger it &mdash; creating a redeployment task, notifying a supervisor, or opening a pre-filled incident escalation form.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="body-text">This is not a future capability. It is available today through combinations of Power BI Copilot and Fabric, Tableau Pulse and Tableau Next (with Agentforce), and custom implementations using Azure OpenAI Service with Power BI Embedded. The technical infrastructure exists. The constraint is the semantic foundation (Section 2) and the governance discipline (Section 10) required to make the AI-generated outputs trustworthy.</p>
+
+  <!-- Section 10 -->
+  <h2 id="governance">10. Data governance: the foundation agentic AI demands</h2>
+
+  <p class="body-text">The single most underinvested area in emergency services BI is data governance. In the era of manual dashboards, poor governance produced inconsistent metrics and occasional analytical errors. In the era of agentic analytics, poor governance produces AI-generated insights that are systematically wrong at scale, delivered automatically to people who trust them.</p>
+
+  <p class="body-text">Governance for an AI-augmented analytics programme requires:</p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="feature-icon">&#128219;</span>
+      <h3>Certified metric definitions</h3>
+      <p>Every KPI surfaced by an AI system must have a single, certified definition documented in the semantic layer, with a data steward named as responsible for its accuracy. Competing definitions of the same metric in different dashboards are not a minor inconsistency &mdash; they are a governance failure that AI amplifies.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#128274;</span>
+      <h3>Row-level security, enforced</h3>
+      <p>When AI agents can query data on behalf of users and surface insights proactively, access controls must be embedded in the semantic layer and enforced at query time &mdash; not managed by which dashboards a user can navigate to. A natural language query interface that bypasses RLS is a data breach waiting to happen.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#9888;</span>
+      <h3>Data quality warnings</h3>
+      <p>Fields with known quality issues (incomplete coverage, known mismatches between source systems) should carry explicit quality warnings visible in the semantic layer. AI features should inherit these warnings and qualify their outputs accordingly &mdash; rather than generating confident insights from unreliable data.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#128336;</span>
+      <h3>Lineage and auditability</h3>
+      <p>For operational decisions in a regulated service, every AI-generated insight should be traceable back to the underlying data, the model version that produced it, and the certified metric definition it applied. This is not optional &mdash; it is a prerequisite for using AI outputs in consequential operational decisions.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#128101;</span>
+      <h3>Stewardship model</h3>
+      <p>Someone must be responsible for the correctness of each certified metric &mdash; not &ldquo;IT&rdquo; generically, but a named individual who understands the operational definition and is accountable for its accuracy. In the absence of named stewards, definitions drift and nobody catches it.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">&#128202;</span>
+      <h3>Feedback and continuous validation</h3>
+      <p>AI-generated insights should carry feedback mechanisms (thumbs up / thumbs down at minimum) that are monitored by data stewards. Systematic negative feedback on a metric&rsquo;s insights is an early warning of a definition or data quality problem that would otherwise remain invisible until a consequential error occurs.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>&ldquo;Messy data will not do the trick with AI. Regulations and increasing data security risks force organisations to put more emphasis on well-structured guidelines and quality checks. Simply because a dashboard has an AI label does not make it trustworthy &mdash; only governed data makes AI trustworthy.&rdquo;</p>
+  </div>
+
+  <!-- Section 11 -->
+  <h2 id="maturity">11. The operational analytics maturity framework</h2>
+
+  <p class="body-text">The most honest way to assess where an emergency services analytics programme sits &mdash; and what it should invest in next &mdash; is through a maturity framework that maps technical capability to operational outcome:</p>
+
+  <div class="maturity-grid">
+    <div class="maturity-card mat-1">
+      <span class="maturity-level">Level 1 &mdash; Descriptive</span>
+      <h3>What happened?</h3>
+      <p>Standard KPI dashboards: response time averages, call volumes, unit utilisation. Data is structured but often manually maintained. Refreshed weekly or monthly. Suitable for compliance reporting; insufficient for operational improvement.</p>
+    </div>
+    <div class="maturity-card mat-2">
+      <span class="maturity-level">Level 2 &mdash; Diagnostic</span>
+      <h3>Why did it happen?</h3>
+      <p>Cross-filtered multi-dimensional analysis with a proper star schema. LOD-equivalent calculations that allow comparison across different granularities. A certified semantic layer with governed metric definitions. Analysts can answer: why did Zone 4 response times degrade on Tuesday evenings last month?</p>
+    </div>
+    <div class="maturity-card mat-3">
+      <span class="maturity-level">Level 3 &mdash; Predictive</span>
+      <h3>What will happen?</h3>
+      <p>Demand forecasting with external data integration (weather, traffic, events). AutoML-backed prediction models embedded in the dashboard. What-If scenario parameters for deployment planning. P90 response time projections under different resource configurations. This level requires clean data, a governed model, and Python/R integration.</p>
+    </div>
+    <div class="maturity-card mat-4">
+      <span class="maturity-level">Level 4 &mdash; Agentic &amp; AI-Augmented</span>
+      <h3>What should we do, and do it?</h3>
+      <p>Proactive monitoring via Pulse / AI agent. Anomaly detection with automated root-cause explanation. Natural language Q&amp;A for operational users. Real-time feeds from CAD systems. Embedded action triggers that connect insight to response. The system surfaces findings without being asked, and enables action without context switching. Requires all lower levels as prerequisites, plus a mature governance programme.</p>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <h3>Positioning your programme: what the maturity level tells you</h3>
+
+  <table class="comp-table">
+    <thead>
+      <tr><th>Current Level</th><th>Immediate Priority</th><th>Don&rsquo;t invest in yet</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Level 1</td>
+        <td>Data model redesign; semantic layer foundation; date table; RLS</td>
+        <td>AI features &mdash; they have nothing trustworthy to work with</td>
+      </tr>
+      <tr>
+        <td>Level 2</td>
+        <td>External data integration; advanced DAX / LOD patterns; What-If parameters</td>
+        <td>Real-time feeds &mdash; frequency of refresh is not the bottleneck yet</td>
+      </tr>
+      <tr>
+        <td>Level 3</td>
+        <td>Governance programme; semantic model certification; anomaly detection</td>
+        <td>Agentic automation &mdash; AI acting on ungoverned data creates operational risk</td>
+      </tr>
+      <tr>
+        <td>Level 3.5+</td>
+        <td>Agentic delivery; NL Q&amp;A; Pulse / Copilot; embedded actions; Fabric real-time</td>
+        <td>Rebuilding the lower layers &mdash; they are the foundation; do not compromise them</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Conclusion -->
+  <div class="conclusion">
+    <p>The analysts who will define the next decade of emergency services intelligence are not those who know the most keyboard shortcuts or have built the prettiest dashboards. They are the ones who understand operational systems deeply enough to ask the right questions, design analytical architectures robust enough to answer them reliably, and have the governance discipline to ensure that when an AI agent acts on an insight at 03:00 in the morning &mdash; with no analyst in the loop &mdash; the data it is acting on deserves to be trusted.</p>
+    <p>The tools are extraordinarily capable: Power BI Copilot, Azure Machine Learning, Microsoft Fabric, Tableau Pulse, Tableau Next and Agentforce, Einstein Discovery. None of them do the hard work. The hard work is the semantic layer, the star schema, the governance programme, the certified KPI definitions, and the analytical discipline to know which level of maturity your programme is actually at rather than which level you wish it were. Build that foundation, and the intelligent capabilities are powerful. Skip it, and the intelligence is an illusion &mdash; confident, automated, and wrong.</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Data Intelligence Review &nbsp;&middot;&nbsp; Advanced BI, Agentic AI &amp; Emergency Analytics &nbsp;&middot;&nbsp; May 2026</p>
+    <p style="margin-top:6px;">Written for senior analysts and BI architects working in emergency services, public safety, and healthcare operations.</p>
+    <p style="margin-top:6px;">References: Mastering Tableau 2026 (Meier &amp; Ngwena, Packt Publishing) &nbsp;&middot;&nbsp; Microsoft Power BI 2026.1 Release Notes &nbsp;&middot;&nbsp; Tableau 2026.1 Feature Documentation</p>
+  </div>
+
+</div>
+
+<script>
+  window.addEventListener('scroll', function () {
+    var el = document.getElementById('pbar');
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    el.style.width = Math.min(pct, 100).toFixed(1) + '%';
+  });
+</script>
+
+</body>
+</html>
